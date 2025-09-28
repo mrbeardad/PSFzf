@@ -128,8 +128,10 @@ function InvokePromptHack()
 	[Console]::OutputEncoding = [Text.Encoding]::UTF8
 
 	try {
+    $Global:CursorTopBeforePSFzfInvokePromptHack = [Console]::CursorTop
 		[Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()
 	} finally {
+    $Global:CursorTopBeforePSFzfInvokePromptHack = $null
 		[Console]::OutputEncoding = $previousOutputEncoding
 	}
 }
